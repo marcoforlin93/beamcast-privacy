@@ -56,7 +56,7 @@
   <!-- ITALIANO -->
   <main id="it">
     <h1 style="font-size:1.35rem">Informativa sulla privacy</h1>
-    <p class="meta">Versione 1.7 — 19 ottobre 2026</p>
+    <p class="meta">Versione 1.9 — 3 novembre 2026</p>
     <p>Beamcast è un'app per Android che ti aiuta a trovare video e altri contenuti — sul web
       o sul tuo telefono — e a trasmetterli su una TV o su un dispositivo compatibile
       (Chromecast, Google Cast, DLNA/UPnP, TV LG con webOS). Questa informativa spiega, in
@@ -92,13 +92,18 @@
     <div class="item"><b>Liste "da guardare"</b><span>Titoli, indirizzi, copertine, avanzamento. Finché le tieni. Elimini la lista o il singolo elemento.</span></div>
     <div class="item"><b>Punti di ripresa</b><span>Dove hai interrotto un contenuto. 90 giorni, massimo 200 voci. Impostazioni → Privacy → "Cancella i punti di ripresa".</span></div>
     <div class="item"><b>Preferenze</b><span>Tema, motore di ricerca, secondi di salto, ecc. Finché l'app è installata. Disinstalli o "Cancella dati" del sistema.</span></div>
-    <div class="item"><b>Schede aperte del browser</b><span>Per ritrovare le pagine dopo un riavvio. Aggiornata a ogni cambio. Chiudi le schede o "Cancella dati".</span></div>
+    <div class="item"><b>Schede aperte del browser</b><span>L'indirizzo di ogni scheda e, con "Salva la cronologia" accesa, anche le sue pagine precedenti e successive. Per ritrovare le pagine dopo un riavvio, con "Indietro" che torna a quella di prima. Aggiornata a ogni cambio. Chiudi le schede o "Cancella dati"; "Cancella la cronologia" toglie le pagine precedenti e successive e lascia le schede.</span></div>
     <div class="item"><b>Dati dei siti nella WebView</b><span>Cookie, memoria locale, cache dei siti. Gestita dalla WebView. "Cancella dati" del sistema.</span></div>
     <div class="item"><b>Cache delle immagini</b><span>Copertine e anteprime. Temporanea, ripulita dal sistema. "Svuota cache".</span></div>
     <div class="item"><b>Abbinamenti con le TV LG</b><span>La chiave che una TV LG con webOS dà a Beamcast quando accetti la richiesta di collegamento, e l'impronta del certificato della TV. Per ricollegarsi a quella TV senza chiederti di nuovo il permesso, e riconoscerla. Finché non la dimentichi. "Dimentica abbinamento" nel menù della riga LG webOS, oppure "Cancella dati" del sistema.</span></div>
     <div class="item"><b>Scheda di recensione di Google Play</b><span>Quante trasmissioni sono partite sulla TV, e quante volte e quando Beamcast ha chiesto la scheda. Per decidere quando chiedere a Google Play la sua scheda di recensione, e non chiederla più di tre volte (punto 5). Finché l'app è installata. "Cancella dati" del sistema, oppure disinstalli l'app: il conto riparte da zero.</span></div>
     <p>La chiave torna solo alla TV che l'ha data, sulla tua rete Wi-Fi, e non entra nel file di
       esportazione.</p>
+    <p>Le pagine precedenti e successive delle schede si salvano sul telefono solo con "Salva la
+      cronologia" accesa. Se la spegni, quelle già salvate si cancellano, e l'app le tiene solo finché
+      resta aperta: se la riaccendi senza chiudere l'app, si salvano anche le pagine viste mentre era
+      spenta. "Cancella la cronologia" le toglie dal telefono e dalle schede aperte, che restano ognuna
+      sulla sua pagina.</p>
 
     <h2>5. Le due eccezioni: Google Cast e Google Play Billing</h2>
     <p><b>Google Cast.</b> Per trovare e usare i dispositivi Chromecast e Google Cast, Beamcast usa il <b>Cast SDK</b>
@@ -190,7 +195,7 @@
       <li><b>Servizio in primo piano</b> (<code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>): tenere viva la trasmissione mentre usi altre app.</li>
       <li><b>Rete</b> (<code>INTERNET</code>): aprire le pagine e comunicare con i dispositivi.</li>
       <li><b>Stato di rete e Wi-Fi</b> (<code>ACCESS_NETWORK_STATE</code>, <code>ACCESS_WIFI_STATE</code>, <code>CHANGE_WIFI_MULTICAST_STATE</code>): verificare il Wi-Fi e trovare i dispositivi DLNA e le TV LG in rete locale.</li>
-      <li><b>Blocco di sospensione</b> (<code>WAKE_LOCK</code>): tenere sveglio il telefono il tempo che serve a far partire da solo il contenuto successivo di una coda, anche a schermo bloccato — al più negli ultimi due minuti di un contenuto e nel passaggio al successivo, mai per tutta la trasmissione. Lo usa anche il lettore per l'anteprima locale dentro l'app.</li>
+      <li><b>Blocco di sospensione</b> (<code>WAKE_LOCK</code>): tenere sveglio il telefono per due cose, mai per tutta la trasmissione. La prima è far partire da solo il contenuto successivo di una coda, anche a schermo bloccato: al più negli ultimi due minuti di un contenuto e nel passaggio al successivo. La seconda è servire la TV a schermo spento: mentre il telefono prepara e manda alla TV la parte del video che lei ha chiesto, al più per un minuto ogni volta, e mai fra una richiesta e l'altra. Senza, a schermo spento le attese di rete si allungano e la TV si ferma a caricare. Lo usa anche il lettore per l'anteprima locale dentro l'app.</li>
       <li><b>Acquisti in-app</b> (<code>com.android.vending.BILLING</code>): collegarsi all'app Google Play per l'acquisto facoltativo del premium (punto 6). Lo richiede la libreria di Google Play. Beamcast si collega a Google Play ogni volta che apri l'app, anche se non compri niente, per leggere i prezzi e sapere se hai già sbloccato il premium, per esempio dopo una reinstallazione; in quei momenti la libreria invia a Google i dati tecnici descritti al punto 5.</li>
       <li>Un permesso tecnico di sola firma (<code>…DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>) è generato dalle librerie di sistema Android e non è concedibile ad altre app.</li>
     </ul>
@@ -240,6 +245,17 @@
     <h2>13. Modifiche a questa informativa</h2>
     <p>Se cambiamo il modo in cui l'app tratta i dati, aggiorniamo questa informativa e la data e
       versione in alto. Ti invitiamo a rileggerla di tanto in tanto.</p>
+    <p><b>Cosa è cambiato nella versione 1.9</b> (3 novembre 2026): nel <b>punto 8</b> il blocco di
+      sospensione (<code>WAKE_LOCK</code>) ha un secondo uso. A schermo spento il telefono resta
+      sveglio mentre manda alla TV la parte del video che lei ha chiesto, al più per un minuto ogni
+      volta, così la TV non si ferma a caricare. Non è un permesso nuovo, e <b>l'app non raccoglie
+      alcun dato in più</b>.</p>
+    <p><b>Cosa è cambiato nella versione 1.8</b> (29 ottobre 2026): dopo un riavvio ogni scheda del
+      browser ritrova anche le sue pagine precedenti e successive, e "Indietro" torna a quella di
+      prima. Il <b>punto 4</b> dice che, con "Salva la cronologia" accesa, queste pagine restano sul
+      telefono insieme alle schede, e che "Cancella la cronologia" le toglie e lascia le schede.
+      Nessun permesso è nuovo, e <b>l'app non raccoglie alcun dato in più</b>: le pagine restano sul
+      telefono.</p>
     <p><b>Cosa è cambiato nella versione 1.7</b> (19 ottobre 2026): Beamcast può chiedere a Google
       Play di mostrarti la sua scheda di recensione, al massimo tre volte. Il <b>punto 5</b> spiega che
       la scheda è di Google Play, che voto e testo vanno a Google Play e non all'app, e che cosa delle
@@ -292,7 +308,7 @@
   <!-- ENGLISH -->
   <main id="en" hidden>
     <h1 style="font-size:1.35rem">Privacy Policy</h1>
-    <p class="meta">Version 1.7 — 19 October 2026</p>
+    <p class="meta">Version 1.9 — 3 November 2026</p>
     <p>Beamcast is an Android app that helps you find videos and other content — on the web or
       on your phone — and cast them to a TV or a compatible device (Chromecast, Google Cast,
       DLNA/UPnP, LG TVs with webOS). This policy explains, in plain language, what data Beamcast
@@ -323,18 +339,23 @@
     <h2>4. The data that stays on your phone</h2>
     <p>Beamcast stores some information <b>only in the app's private storage</b>. None of this
       data leaves the phone.</p>
-    <div class="item"><b>Browsing history</b><span>Addresses and titles of pages visited in the built-in browser. Until you clear it. Settings → Browser → "Clear history", or turn off "Save history".</span></div>
+    <div class="item"><b>Browsing history</b><span>Addresses and titles of pages visited in the built-in browser. Until you clear it. Settings → Browser → "Clear the history", or turn off "Save the history".</span></div>
     <div class="item"><b>Bookmarks</b><span>The sites you save. As long as you keep them. Remove the individual bookmark.</span></div>
     <div class="item"><b>Watchlists</b><span>Titles, addresses, covers, progress. As long as you keep them. Delete the list or the individual item.</span></div>
-    <div class="item"><b>Resume points</b><span>Where you stopped a piece of content. 90 days, up to 200 entries. Settings → Privacy → "Clear resume points".</span></div>
+    <div class="item"><b>Resume points</b><span>Where you stopped a piece of content. 90 days, up to 200 entries. Settings → Privacy → "Clear the saved positions".</span></div>
     <div class="item"><b>Preferences</b><span>Theme, search engine, skip seconds, etc. While the app is installed. Uninstall or the system's "Clear data".</span></div>
-    <div class="item"><b>Open browser tabs</b><span>To find your pages again after a restart. Updated on every change. Close the tabs or "Clear data".</span></div>
+    <div class="item"><b>Open browser tabs</b><span>The address of each tab and, with "Save the history" on, its previous and next pages too. To find your pages again after a restart, with "Back" returning to the page before. Updated on every change. Close the tabs or "Clear data"; "Clear the history" removes the previous and next pages and keeps the tabs.</span></div>
     <div class="item"><b>In-page site data in the WebView</b><span>Cookies, local storage, site cache. Managed by the WebView. The system's "Clear data".</span></div>
     <div class="item"><b>Image cache</b><span>Covers and thumbnails. Temporary, cleared by the system. "Clear cache".</span></div>
     <div class="item"><b>Pairings with LG TVs</b><span>The key an LG webOS TV gives Beamcast when you accept its connection request, and the fingerprint of the TV's certificate. To reconnect to that TV without asking you again, and to recognize it. Until you forget it. "Forget pairing" in the menu of the LG webOS entry, or the system's "Clear data".</span></div>
     <div class="item"><b>Google Play review dialog</b><span>How many casts have started on the TV, and how many times and when Beamcast asked for the dialog. To decide when to ask Google Play for its review dialog, and not to ask more than three times (section 5). While the app is installed. The system's "Clear data", or uninstall the app: the count starts again from zero.</span></div>
     <p>The key only goes back to the TV that issued it, on your Wi-Fi network, and is not included
       in the export file.</p>
+    <p>The previous and next pages of your tabs are saved on the phone only while "Save the history"
+      is on. If you turn it off, the ones already saved are deleted, and the app keeps them only while
+      it stays open: if you turn it back on without closing the app, the pages you viewed while it was
+      off are saved too. "Clear the history" removes them from the phone and from the open tabs, which
+      each stay on their own page.</p>
 
     <h2>5. The two exceptions: Google Cast and Google Play Billing</h2>
     <p><b>Google Cast.</b> To find and use Chromecast and Google Cast devices, Beamcast uses Google's <b>Cast SDK</b>.
@@ -427,7 +448,7 @@
       <li><b>Foreground service</b> (<code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>): to keep the cast alive while you use other apps.</li>
       <li><b>Network</b> (<code>INTERNET</code>): to open pages and talk to casting devices.</li>
       <li><b>Network and Wi-Fi state</b> (<code>ACCESS_NETWORK_STATE</code>, <code>ACCESS_WIFI_STATE</code>, <code>CHANGE_WIFI_MULTICAST_STATE</code>): to check you are on Wi-Fi and find DLNA devices and LG TVs on the local network.</li>
-      <li><b>Wake lock</b> (<code>WAKE_LOCK</code>): to keep the phone awake just long enough for the next item in a queue to start on its own, even with the screen locked — at most during the last two minutes of an item and the switch to the next one, never for the whole cast. The player also uses it for the in-app local preview.</li>
+      <li><b>Wake lock</b> (<code>WAKE_LOCK</code>): to keep the phone awake for two things, never for the whole cast. The first is to let the next item in a queue start on its own, even with the screen locked: at most during the last two minutes of an item and the switch to the next one. The second is to serve the TV with the screen off: while the phone prepares and sends the part of the video the TV asked for, at most one minute each time, and never between one request and the next. Without it, with the screen off, network waits get longer and the TV pauses to load. The player also uses it for the in-app local preview.</li>
       <li><b>In-app purchases</b> (<code>com.android.vending.BILLING</code>): to connect to the Google Play app for the optional premium purchase (section 6). Google's billing library requires it. Beamcast connects to Google Play every time you open the app, even if you never buy anything, to read the prices and to know whether you have already unlocked premium, for example after reinstalling; at those moments the library sends Google the technical data described in section 5.</li>
       <li>A signature-only technical permission (<code>…DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>) is generated by Android system libraries and cannot be granted to other apps.</li>
     </ul>
@@ -476,6 +497,16 @@
     <h2>13. Changes to this policy</h2>
     <p>If we change how the app handles data, we update this policy and its date and version at the
       top. We encourage you to re-read it from time to time.</p>
+    <p><b>What changed in version 1.9</b> (3 November 2026): in <b>section 8</b>, the wake lock
+      (<code>WAKE_LOCK</code>) has a second use. With the screen off, the phone stays awake while it
+      sends the TV the part of the video the TV asked for, at most one minute each time, so the TV
+      doesn't pause to load. It is not a new permission, and <b>the app collects no additional
+      data</b>.</p>
+    <p><b>What changed in version 1.8</b> (29 October 2026): after a restart, each browser tab also
+      finds its previous and next pages again, and "Back" returns to the page before. <b>Section
+      4</b> says that, with "Save the history" on, these pages stay on the phone along with the tabs,
+      and that "Clear the history" removes them and keeps the tabs. No permission is new, and <b>the app
+      collects no additional data</b>: the pages stay on the phone.</p>
     <p><b>What changed in version 1.7</b> (19 October 2026): Beamcast may ask Google Play to show
       you its review dialog, at most three times. <b>Section 5</b> explains that the dialog belongs to
       Google Play, that your rating and comment go to Google Play and not to the app, and what we see
